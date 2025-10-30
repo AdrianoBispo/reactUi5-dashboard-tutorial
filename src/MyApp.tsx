@@ -1,30 +1,51 @@
-import { Card, CardHeader, Text } from "@ui5/webcomponents-react";
+import { useState } from "react";
+import { Card, CardHeader, Text, Icon } from "@ui5/webcomponents-react";
 import { BarChart, LineChart } from "@ui5/webcomponents-react-charts";
+import { ThemingParameters } from '@ui5/webcomponents-react-base';
+import lineChartIcon from '@ui5/webcomponents-icons/dist/line-chart.js';
+import barChartIcon from '@ui5/webcomponents-icons/dist/horizontal-bar-chart.js';
 import dataset from "./data";
+
 export function MyApp() {
+  const [toggleCharts, setToggleCharts] = useState("lineChart");
+
   const handleHeaderClick = () => {
-    alert("Header clicked");
+    if (toggleCharts === "lineChart") {
+      setToggleCharts("barChart");
+    } else {
+      setToggleCharts("lineChart");
+    }
   };
+
   return (
     <div>
       <Card
-        header={<CardHeader titleText="Card" interactive />}
+        header={
+          <CardHeader
+            avatar={ <Icon name={ toggleCharts === "lineChart" ? lineChartIcon : barChartIcon } /> }
+            titleText="Card"
+            interactive
+            onClick={handleHeaderClick}
+          />
+        }
         style={{ width: "300px" }}
-        onClick={handleHeaderClick}
       >
-        <Text style={{ padding: "var(--sapContent_Space_S)" }}>
+        <Text style={{ padding: ThemingParameters.sapContent_Padding_S }}>
           This is the content area of the Card
         </Text>
-        <LineChart
-          dimensions={[{ accessor: "month" }]}
-          measures={[{ accessor: "data", label: "Price" }]}
-          dataset={dataset}
-        />
-        <BarChart
-          dimensions={[{ accessor: "month" }]}
-          measures={[{ accessor: "data", label: "Price" }]}
-          dataset={dataset}
-        />
+        {toggleCharts === "lineChart" ? (
+          <LineChart
+            dimensions={[{ accessor: "month" }]}
+            measures={[{ accessor: "data", label: "Price" }]}
+            dataset={dataset}
+          />
+        ) : (
+          <BarChart
+            dimensions={[{ accessor: "month" }]}
+            measures={[{ accessor: "data", label: "Price" }]}
+            dataset={dataset}
+          />
+        )}
       </Card>
     </div>
   );
