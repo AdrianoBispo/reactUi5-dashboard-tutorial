@@ -9,6 +9,10 @@ import dataset from "./data";
 export function MyApp() {
   const [toggleCharts, setToggleCharts] = useState("lineChart");
   const [loading, setLoading] = useState(false);
+  const contentTitle =
+    toggleCharts === "lineChart" ? "Line Chart" : "Bar Chart";
+  const switchToChart =
+    toggleCharts === "lineChart" ? "Bar Chart" : "Line Chart";
 
   const handleHeaderClick = () => {
     if (toggleCharts === "lineChart") {
@@ -31,22 +35,24 @@ export function MyApp() {
       <Card
         header={
           <CardHeader
+            titleText="Prices"
+            subtitleText={`Click here to switch to ${switchToChart}`}
+            interactive
             avatar={
               <Icon
                 name={
                   toggleCharts === "lineChart" ? lineChartIcon : barChartIcon
                 }
+                accessibleName={contentTitle}
               />
             }
-            titleText="Card"
-            interactive
             onClick={handleHeaderClick}
           />
         }
         style={{ width: "300px" }}
       >
         <Text style={{ padding: ThemingParameters.sapContent_Padding_S }}>
-          This is the content area of the Card
+          {contentTitle}
         </Text>
         {toggleCharts === "lineChart" ? (
           <LineChart
