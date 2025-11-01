@@ -1,9 +1,20 @@
 import { useState } from "react";
-import { Card, CardHeader, Text, Icon } from "@ui5/webcomponents-react";
+import {
+  Avatar,
+  Card,
+  CardHeader,
+  Text,
+  ShellBar,
+  ShellBarItem,
+  Icon,
+} from "@ui5/webcomponents-react";
 import { BarChart, LineChart } from "@ui5/webcomponents-react-charts";
 import { ThemingParameters } from "@ui5/webcomponents-react-base";
 import lineChartIcon from "@ui5/webcomponents-icons/dist/line-chart.js";
 import barChartIcon from "@ui5/webcomponents-icons/dist/horizontal-bar-chart.js";
+import activateIcon from "@ui5/webcomponents-icons/dist/activate.js";
+import reactLogo from "./assets/reactLogo.png";
+import profilePictureExample from "./assets/profilePictureExample.png";
 import dataset from "./data";
 
 export function MyApp() {
@@ -32,6 +43,18 @@ export function MyApp() {
 
   return (
     <div>
+      <ShellBar
+        logo={<img src={reactLogo} alt="Company Logo" />}
+        profile={
+          <Avatar>
+            <img src={profilePictureExample} alt="User Avatar" />
+          </Avatar>
+        }
+        primaryTitle="My App"
+      >
+        <ShellBarItem icon={activateIcon} text="Activate" />
+      </ShellBar>
+
       <Card
         header={
           <CardHeader
