@@ -1,4 +1,4 @@
-const dataset = [
+export const dataset = [
   {
     month: "January",
     data: 65
@@ -28,4 +28,3 @@ const dataset = [
     data: 40
   }
 ];
-export default dataset;

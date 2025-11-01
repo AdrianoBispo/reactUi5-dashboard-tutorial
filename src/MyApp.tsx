@@ -1,4 +1,4 @@
-import { useState } from "react";
+// React Web Components Imports
 import {
   Avatar,
   Card,
@@ -12,17 +12,29 @@ import {
   ProgressIndicator,
   Icon,
   FlexBox,
+  AnalyticalTable,
 } from "@ui5/webcomponents-react";
-import { BarChart, LineChart } from "@ui5/webcomponents-react-charts";
 import { ThemingParameters } from "@ui5/webcomponents-react-base";
+import { BarChart, LineChart } from "@ui5/webcomponents-react-charts";
+import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
+
+// Hooks Imports
+import { useState } from "react";
+
+// Icons Imports
 import lineChartIcon from "@ui5/webcomponents-icons/dist/line-chart.js";
 import barChartIcon from "@ui5/webcomponents-icons/dist/horizontal-bar-chart.js";
 import activateIcon from "@ui5/webcomponents-icons/dist/activate.js";
 import listIcon from "@ui5/webcomponents-icons/dist/list.js";
+import tableViewIcon from "@ui5/webcomponents-icons/dist/table-view.js";
+
+// Assets Imports
 import reactLogo from "./assets/reactLogo.png";
 import profilePictureExample from "./assets/profilePictureExample.png";
-import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
-import dataset from "./data";
+
+// Mock Data Imports
+import { dataset } from "./data/dataset";
+import { tableData, tableColumns } from "./data/tableColumns";
 
 export function MyApp() {
   const [toggleCharts, setToggleCharts] = useState("lineChart");
@@ -168,6 +180,25 @@ export function MyApp() {
             </FlexBox>
           </ListItemCustom>
         </List>
+      </Card>
+
+      <Card
+        header={
+          <CardHeader
+            titleText="AnalyticalTable"
+            avatar={<Icon name={tableViewIcon} />}
+          />
+        }
+        style={{ maxWidth: "900px" }}
+      >
+        <AnalyticalTable
+          data={tableData}
+          columns={tableColumns}
+          visibleRows={10}
+          sortable
+          filterable
+          groupable
+        />
       </Card>
     </div>
   );
