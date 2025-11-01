@@ -73,133 +73,148 @@ export function MyApp() {
       >
         <ShellBarItem icon={activateIcon} text="Activate" />
       </ShellBar>
-
-      <Card
-        header={
-          <CardHeader
-            titleText="Prices"
-            subtitleText={`Click here to switch to ${switchToChart}`}
-            interactive
-            avatar={
-              <Icon
-                name={
-                  toggleCharts === "lineChart" ? lineChartIcon : barChartIcon
-                }
-                accessibleName={contentTitle}
-              />
-            }
-            onClick={handleHeaderClick}
-          />
-        }
-        style={{ width: "300px" }}
+      <FlexBox
+        justifyContent="Center"
+        wrap="Wrap"
+        style={{ padding: ThemingParameters.sapContent_Space_M }}
       >
-        <Text style={{ padding: ThemingParameters.sapContent_Padding_S }}>
-          {contentTitle}import ValueState from
-          '@ui5/webcomponents-base/dist/types/ValueState.js';
-        </Text>
-        {toggleCharts === "lineChart" ? (
-          <LineChart
-            dimensions={[{ accessor: "month" }]}
-            measures={[{ accessor: "data", label: "Price" }]}
-            dataset={dataset}
-            loading={loading}
-          />
-        ) : (
-          <BarChart
-            dimensions={[{ accessor: "month" }]}
-            measures={[{ accessor: "data", label: "Price" }]}
-            dataset={dataset}
-            loading={loading}
-          />
-        )}
-      </Card>
+        <Card
+          header={
+            <CardHeader
+              titleText="Prices"
+              subtitleText={`Click here to switch to ${switchToChart}`}
+              interactive
+              avatar={
+                <Icon
+                  name={
+                    toggleCharts === "lineChart" ? lineChartIcon : barChartIcon
+                  }
+                  accessibleName={contentTitle}
+                />
+              }
+              onClick={handleHeaderClick}
+            />
+          }
+          style={{ width: "300px", margin: ThemingParameters.sapContent_Margin_Small }}
+        >
+          <Text style={{ padding: ThemingParameters.sapContent_Space_S }}>
+            {contentTitle}
+          </Text>
+          {toggleCharts === "lineChart" ? (
+            <LineChart
+              dimensions={[{ accessor: "month" }]}
+              measures={[{ accessor: "data", label: "Price" }]}
+              dataset={dataset}
+              loading={loading}
+            />
+          ) : (
+            <BarChart
+              dimensions={[{ accessor: "month" }]}
+              measures={[{ accessor: "data", label: "Price" }]}
+              dataset={dataset}
+              loading={loading}
+            />
+          )}
+        </Card>
 
-      <Card
-        header={
-          <CardHeader
-            titleText="Progress"
-            subtitleText="List"
-            avatar={<Icon name={listIcon} />}
-          />
-        }
-        style={{ width: "300px" }}
-      >
-        <List>
-          <ListItemStandard
-            additionalText="finished"
-            additionalTextState={ValueState.Positive}
-          >
-            Activity 1
-          </ListItemStandard>
-          <ListItemStandard
-            additionalText="failed"
-            additionalTextState={ValueState.Negative}
-          >
-            Activity 2
-          </ListItemStandard>
-          <ListItemCustom>
-            <FlexBox
-              direction="Column"
-              fitContainer
-              style={{ paddingBlock: ThemingParameters.sapContent_Space_S }}
+        <Card
+          header={
+            <CardHeader
+              titleText="Progress"
+              subtitleText="List"
+              avatar={<Icon name={listIcon} />}
+            />
+          }
+          style={{ width: "300px", margin: "var(--sapContent_Margin_Small)" }}
+        >
+          <List>
+            <ListItemStandard
+              additionalText="finished"
+              additionalTextState={ValueState.Positive}
             >
-              <FlexBox justifyContent="SpaceBetween">
-                <Text style={{ fontSize: ThemingParameters.sapFontLargeSize }}>
-                  Activity 3
-                </Text>
-                <Text style={{ color: ThemingParameters.sapCriticalTextColor }}>
-                  in progress
-                </Text>
-              </FlexBox>
-              <ProgressIndicator
-                value={89}
-                valueState={ValueState.Positive}
-                style={{ marginBlockStart: "0.5rem" }}
-              />
-            </FlexBox>
-          </ListItemCustom>
-          <ListItemCustom>
-            <FlexBox
-              direction="Column"
-              fitContainer
-              style={{ paddingBlock: ThemingParameters.sapContent_Space_S }}
+              Activity 1
+            </ListItemStandard>
+            <ListItemStandard
+              additionalText="failed"
+              additionalTextState={ValueState.Negative}
             >
-              <FlexBox justifyContent="SpaceBetween">
-                <Text style={{ fontSize: ThemingParameters.sapFontLargeSize }}>
-                  Activity 4
-                </Text>
-                <Text style={{ color: ThemingParameters.sapCriticalTextColor }}>
-                  in progress
-                </Text>
+              Activity 2
+            </ListItemStandard>
+            <ListItemCustom>
+              <FlexBox
+                direction="Column"
+                fitContainer
+                style={{ paddingBlock: ThemingParameters.sapContent_Space_S }}
+              >
+                <FlexBox justifyContent="SpaceBetween">
+                  <Text
+                    style={{ fontSize: ThemingParameters.sapFontLargeSize }}
+                  >
+                    Activity 3
+                  </Text>
+                  <Text
+                    style={{ color: ThemingParameters.sapCriticalTextColor }}
+                  >
+                    in progress
+                  </Text>
+                </FlexBox>
+                <ProgressIndicator
+                  value={89}
+                  valueState={ValueState.Positive}
+                  style={{ marginBlockStart: "0.5rem" }}
+                />
               </FlexBox>
-              <ProgressIndicator
-                value={5}
-                valueState={ValueState.Negative}
-                style={{ marginBlockStart: "0.5rem" }}
-              />
-            </FlexBox>
-          </ListItemCustom>
-        </List>
-      </Card>
+            </ListItemCustom>
+            <ListItemCustom>
+              <FlexBox
+                direction="Column"
+                fitContainer
+                style={{ paddingBlock: ThemingParameters.sapContent_Space_S }}
+              >
+                <FlexBox justifyContent="SpaceBetween">
+                  <Text
+                    style={{ fontSize: ThemingParameters.sapFontLargeSize }}
+                  >
+                    Activity 4
+                  </Text>
+                  <Text
+                    style={{ color: ThemingParameters.sapCriticalTextColor }}
+                  >
+                    in progress
+                  </Text>
+                </FlexBox>
+                <ProgressIndicator
+                  value={5}
+                  valueState={ValueState.Negative}
+                  style={{ marginBlockStart: "0.5rem" }}
+                />
+              </FlexBox>
+            </ListItemCustom>
+          </List>
+        </Card>
 
-      <Card
-        header={
-          <CardHeader
-            titleText="AnalyticalTable"
-            avatar={<Icon name={tableViewIcon} />}
+        <Card
+          header={
+            <CardHeader
+              titleText="Analytical Table"
+              avatar={<Icon name={tableViewIcon} />}
+            />
+          }
+          style={{
+            maxWidth: "900px",
+            margin: "var(--sapContent_Margin_Small)",
+          }}
+        >
+          <AnalyticalTable
+            data={tableData}
+            columns={tableColumns}
+            visibleRows={10}
+            sortable
+            filterable
+            groupable
           />
-        }
-        style={{ maxWidth: "900px" }}
-      >
-        <AnalyticalTable
-          data={tableData}
-          columns={tableColumns}
-          visibleRows={10}
-          sortable
-          filterable
-          groupable
-        />
-      </Card>
+        </Card>
+      </FlexBox>
     </div>
   );
 }
