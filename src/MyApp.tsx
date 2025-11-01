@@ -6,15 +6,22 @@ import {
   Text,
   ShellBar,
   ShellBarItem,
+  List,
+  ListItemStandard,
+  ListItemCustom,
+  ProgressIndicator,
   Icon,
+  FlexBox,
 } from "@ui5/webcomponents-react";
 import { BarChart, LineChart } from "@ui5/webcomponents-react-charts";
 import { ThemingParameters } from "@ui5/webcomponents-react-base";
 import lineChartIcon from "@ui5/webcomponents-icons/dist/line-chart.js";
 import barChartIcon from "@ui5/webcomponents-icons/dist/horizontal-bar-chart.js";
 import activateIcon from "@ui5/webcomponents-icons/dist/activate.js";
+import listIcon from "@ui5/webcomponents-icons/dist/list.js";
 import reactLogo from "./assets/reactLogo.png";
 import profilePictureExample from "./assets/profilePictureExample.png";
+import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
 import dataset from "./data";
 
 export function MyApp() {
@@ -75,7 +82,8 @@ export function MyApp() {
         style={{ width: "300px" }}
       >
         <Text style={{ padding: ThemingParameters.sapContent_Padding_S }}>
-          {contentTitle}
+          {contentTitle}import ValueState from
+          '@ui5/webcomponents-base/dist/types/ValueState.js';
         </Text>
         {toggleCharts === "lineChart" ? (
           <LineChart
@@ -92,6 +100,74 @@ export function MyApp() {
             loading={loading}
           />
         )}
+      </Card>
+
+      <Card
+        header={
+          <CardHeader
+            titleText="Progress"
+            subtitleText="List"
+            avatar={<Icon name={listIcon} />}
+          />
+        }
+        style={{ width: "300px" }}
+      >
+        <List>
+          <ListItemStandard
+            additionalText="finished"
+            additionalTextState={ValueState.Positive}
+          >
+            Activity 1
+          </ListItemStandard>
+          <ListItemStandard
+            additionalText="failed"
+            additionalTextState={ValueState.Negative}
+          >
+            Activity 2
+          </ListItemStandard>
+          <ListItemCustom>
+            <FlexBox
+              direction="Column"
+              fitContainer
+              style={{ paddingBlock: ThemingParameters.sapContent_Space_S }}
+            >
+              <FlexBox justifyContent="SpaceBetween">
+                <Text style={{ fontSize: ThemingParameters.sapFontLargeSize }}>
+                  Activity 3
+                </Text>
+                <Text style={{ color: ThemingParameters.sapCriticalTextColor }}>
+                  in progress
+                </Text>
+              </FlexBox>
+              <ProgressIndicator
+                value={89}
+                valueState={ValueState.Positive}
+                style={{ marginBlockStart: "0.5rem" }}
+              />
+            </FlexBox>
+          </ListItemCustom>
+          <ListItemCustom>
+            <FlexBox
+              direction="Column"
+              fitContainer
+              style={{ paddingBlock: ThemingParameters.sapContent_Space_S }}
+            >
+              <FlexBox justifyContent="SpaceBetween">
+                <Text style={{ fontSize: ThemingParameters.sapFontLargeSize }}>
+                  Activity 4
+                </Text>
+                <Text style={{ color: ThemingParameters.sapCriticalTextColor }}>
+                  in progress
+                </Text>
+              </FlexBox>
+              <ProgressIndicator
+                value={5}
+                valueState={ValueState.Negative}
+                style={{ marginBlockStart: "0.5rem" }}
+              />
+            </FlexBox>
+          </ListItemCustom>
+        </List>
       </Card>
     </div>
   );
