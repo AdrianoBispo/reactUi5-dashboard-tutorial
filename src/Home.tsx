@@ -17,6 +17,10 @@ import { ThemingParameters } from "@ui5/webcomponents-react-base";
 import { BarChart, LineChart } from "@ui5/webcomponents-react-charts";
 import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
 
+// UI5 Common CSS Imports
+import "@sap-ui/common-css/dist/sap-content-paddings.css";
+import "@sap-ui/common-css/dist/sap-container-type.css";
+
 // Hooks Imports
 import { useState } from "react";
 
@@ -64,11 +68,11 @@ export function Home() {
   };
 
   return (
-    <>
+    <div className="sap-container-type-inline-size">
       <FlexBox
         justifyContent="Center"
         wrap="Wrap"
-        style={{ padding: ThemingParameters.sapContent_Space_M }}
+        className="sap-content-paddings-container"
       >
         <MyCustomElement />
         <Card
@@ -216,6 +220,6 @@ export function Home() {
           />
         </Card>
       </FlexBox>
-    </>
+    </div>
   );
 }
