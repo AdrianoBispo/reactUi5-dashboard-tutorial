@@ -18,6 +18,9 @@ import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
 // Hooks Imports
 import { useState } from "react";
 
+// React Router Imports
+import { useNavigate } from "react-router-dom";
+
 // UI5 Icons Imports
 import lineChartIcon from "@ui5/webcomponents-icons/dist/line-chart.js";
 import barChartIcon from "@ui5/webcomponents-icons/dist/horizontal-bar-chart.js";
@@ -31,6 +34,12 @@ import { tableData, tableColumns } from "./data/tableColumns";
 export function Home() {
   const [toggleCharts, setToggleCharts] = useState("lineChart");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleProgressHeaderClick = () => {
+    navigate("/detail");
+  };
+
   const contentTitle =
     toggleCharts === "lineChart" ? "Line Chart" : "Bar Chart";
   const switchToChart =
@@ -107,9 +116,14 @@ export function Home() {
               titleText="Progress"
               subtitleText="List"
               avatar={<Icon name={listIcon} />}
+              interactive
+              onClick={handleProgressHeaderClick}
             />
           }
-          style={{ width: "300px", margin: "var(--sapContent_Margin_Small)" }}
+          style={{
+            width: "300px",
+            margin: ThemingParameters.sapContent_Margin_Small,
+          }}
         >
           <List>
             <ListItemStandard
