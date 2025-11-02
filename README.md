@@ -1,44 +1,37 @@
-# UI5 Web Components for React - Vite + TypeScript Template
+# UI5 Web Components for React Tutorial 
+Projeto desenvolvido por meio [deste tutorial da SAP](https://developers.sap.com/mission.react-spa.html).
 
-## How to use this template
+## Como Iniciar o Projeto
 
-```bash
-npx degit UI5/webcomponents-react/templates/vite-ts#main my-project
-cd my-project
-```
-
-## Getting Started
-
-First, install the `node_modules`:
+Primeiro, comece instalando os pacotes do Node.js (node_modules) executando o comando abaixo no terminal:
 
 ```bash
 npm install
 ```
 
-Then, run the development server:
+Então, rode o servidor de desenvolvimento:
 
 ```bash
 npm run dev
 ```
 
-## Run Tests
+## Execute os testes
 
-Run all component tests headlessly in Chrome:
+Execute todos os testes de componentes sem interface gráfica no seu browser (preferência Chrome):
 
 ```bash
 npm run test
 ```
 
-Open component tests in Chrome:
+Execute todos os testes com interface gráfica dentro do seu browser (preferência Chrome):
 
 ```bash
 npm run test:open
 ```
 
-## Learn More
+## Para saber mais
 
-To learn more about Vite and UI5 Web Components for React, please visit the following resources:
-
+Para aprender mais sobre o "Vite" e sobre "UI5 Web Components for React", acesse os links abaixo para ter acesso as documentações oficias:
 - [Vite Documentation](https://vitejs.dev/)
 - [UI5 Web Components Documentation](https://ui5.github.io/webcomponents/)
 - [UI5 Web Components for React Documentation](https://ui5.github.io/webcomponents-react/)
