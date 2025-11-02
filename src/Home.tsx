@@ -1,3 +1,5 @@
+import { MyCustomElement } from "./MyCustomElement";
+
 // UI5 Web Components React Imports
 import {
   Card,
@@ -68,6 +70,7 @@ export function Home() {
         wrap="Wrap"
         style={{ padding: ThemingParameters.sapContent_Space_M }}
       >
+        <MyCustomElement />
         <Card
           header={
             <CardHeader
