@@ -1,3 +1,10 @@
+// React Router Imports
+import { Route, Routes, Navigate } from "react-router-dom";
+
+// Pages Imports
+import { Home } from "./Home";
+import { Detail } from "./Detail";
+
 // UI5 Web Components React Imports
 import {
   Avatar,
@@ -26,6 +33,11 @@ export function MyApp() {
       >
         <ShellBarItem icon={activateIcon} text="Activate" />
       </ShellBar>
+      <Routes>
+        <Route path="/home" element={<Home />} />
+        <Route path="/detail" element={<Detail />} />
+        <Route path="*" element={<Navigate replace to="/home" />}/>
+      </Routes>
     </div>
   );
 }
