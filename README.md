@@ -1,37 +1,72 @@
-# UI5 Web Components for React Tutorial 
-Projeto desenvolvido por meio [deste tutorial da SAP](https://developers.sap.com/mission.react-spa.html).
+# UI5 Web Components for React - Dashboard Tutorial
 
-## Como Iniciar o Projeto
+Este projeto é uma aplicação web moderna com React, desenvolvida com base no [tutorial oficial da SAP](https://developers.sap.com/mission.react-spa.html), utilizando os **UI5 Web Components for React**. A aplicação é construída com **Vite** e **TypeScript**, oferecendo uma experiência de desenvolvimento rápida e tipagem estática.
 
-Primeiro, comece instalando os pacotes do Node.js (node_modules) executando o comando abaixo no terminal:
+## 🚀 Tecnologias Utilizadas
+
+- **[React 19](https://react.dev/)**: Biblioteca JavaScript para construção de interfaces.
+- **[UI5 Web Components for React](https://ui5.github.io/webcomponents-react/)**: Componentes React baseados no SAP Fiori design system.
+- **[Vite](https://vitejs.dev/)**: Ferramenta de build super rápida no frontend.
+- **[TypeScript](https://www.typescriptlang.org/)**: Superset JavaScript que adiciona tipagem estática.
+- **[React Router DOM](https://reactrouter.com/)**: Gerenciamento de rotas da aplicação.
+- **[Cypress](https://www.cypress.io/)**: Testes de componentes (component testing).
+- **[ESLint](https://eslint.org/)**: Ferramenta de linting para manter a qualidade e padrão do código.
+
+## 📁 Estrutura do Projeto
+
+```text
+├── cypress/             # Configurações e testes com Cypress
+├── src/                 # Código fonte da aplicação
+│   ├── assets/          # Arquivos estáticos (imagens, ícones)
+│   ├── data/            # Dados mockados (tabelas, gráficos)
+│   ├── App.tsx          # Componente raiz da aplicação
+│   ├── main.tsx         # Ponto de entrada do React
+│   └── ...              # Outros componentes e páginas
+├── cypress.config.ts    # Configurações do Cypress
+├── eslint.config.mjs    # Configurações do ESLint
+├── vite.config.ts       # Configurações do Vite
+└── package.json         # Dependências e scripts do projeto
+```
+
+## ⚙️ Como Iniciar o Projeto
+
+### Pré-requisitos
+Certifique-se de ter o **Node.js** instalado na sua máquina.
+
+### Instalação
+
+1. Clone o repositório e acesse a pasta do projeto.
+2. Instale as dependências executando:
 
 ```bash
 npm install
 ```
 
-Então, rode o servidor de desenvolvimento:
+### Servidor de Desenvolvimento
+
+Para rodar o projeto localmente:
 
 ```bash
 npm run dev
 ```
+Acesse `http://localhost:5173` (ou a porta indicada no terminal) para visualizar a aplicação.
 
-## Execute os testes
+## 📜 Scripts Disponíveis
 
-Execute todos os testes de componentes sem interface gráfica no seu browser (preferência Chrome):
+No diretório do projeto, você pode rodar os seguintes comandos:
 
-```bash
-npm run test
-```
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run dev` | Inicia o servidor de desenvolvimento do Vite. |
+| `npm run build` | Compila o projeto com TypeScript e cria a build de produção na pasta `dist`. |
+| `npm run preview` | Inicia um servidor web local para visualizar a build de produção. |
+| `npm run lint` | Executa o ESLint para encontrar e corrigir problemas no código. |
+| `npm run test` | Executa os testes de componentes do Cypress em modo *headless* (sem interface visual). |
+| `npm run test:open`| Abre a interface do Cypress para execução e debug interativo dos testes no navegador. |
 
-Execute todos os testes com interface gráfica dentro do seu browser (preferência Chrome):
+## 📚 Para saber mais
 
-```bash
-npm run test:open
-```
-
-## Para saber mais
-
-Para aprender mais sobre o "Vite" e sobre "UI5 Web Components for React", acesse os links abaixo para ter acesso as documentações oficias:
 - [Vite Documentation](https://vitejs.dev/)
 - [UI5 Web Components Documentation](https://ui5.github.io/webcomponents/)
 - [UI5 Web Components for React Documentation](https://ui5.github.io/webcomponents-react/)
+- [Cypress Component Testing](https://docs.cypress.io/guides/component-testing/introduction)
