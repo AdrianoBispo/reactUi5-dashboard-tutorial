@@ -70,9 +70,10 @@ A cobertura de testes do projeto está organizada em specs de componente dentro 
 
 ### Arquivos de teste
 
-- `src/App.cy.tsx`: valida a renderização da aplicação principal.
-- `src/Home.cy.tsx`: cobre a página inicial, a troca entre gráficos e a navegação para detalhes.
-- `src/Detail.cy.tsx`: valida a página de detalhe.
+- `src/App.cy.tsx`: valida renderização da aplicação, fluxo de navegação para detalhes e retorno para home via ShellBar.
+- `src/Home.cy.tsx`: cobre a página inicial, troca entre gráficos, estados de loading na troca dos gráficos, navegação para detalhes, renderização dos dados da tabela analítica e varredura de acessibilidade com baseline monitorado.
+- `src/Detail.cy.tsx`: valida a página de detalhe e varredura de acessibilidade com baseline monitorado.
+- `src/MyApp.contract.cy.tsx`: valida contratos de rota/layout em `/home`, `/detail` e redirecionamento de rotas desconhecidas.
 - `cypress/support/mountWithRouter.tsx`: helper compartilhado para montar componentes com rotas em memória.
 
 ### Como executar

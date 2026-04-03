@@ -13,6 +13,7 @@
 // https://on.cypress.io/configuration
 // ***********************************************************
 import '@ui5/webcomponents-react/dist/Assets.js';
+import 'cypress-axe';
 import { ThemeProvider } from '@ui5/webcomponents-react';
 
 // Alternatively you can use CommonJS syntax:
