@@ -62,7 +62,39 @@ No diretório do projeto, você pode rodar os seguintes comandos:
 | `npm run preview` | Inicia um servidor web local para visualizar a build de produção. |
 | `npm run lint` | Executa o ESLint para encontrar e corrigir problemas no código. |
 | `npm run test` | Executa os testes de componentes do Cypress em modo *headless* (sem interface visual). |
-| `npm run test:open`| Abre a interface do Cypress para execução e debug interativo dos testes no navegador. |
+| `npm run test:open` | Abre a interface do Cypress para execução e debug interativo dos testes no navegador. |
+
+## 🧪 Testes do Projeto
+
+A cobertura de testes do projeto está organizada em specs de componente dentro de `src/`, com apoio do Cypress em `cypress/support/`.
+
+### Arquivos de teste
+
+- `src/App.cy.tsx`: valida a renderização da aplicação principal.
+- `src/Home.cy.tsx`: cobre a página inicial, a troca entre gráficos e a navegação para detalhes.
+- `src/Detail.cy.tsx`: valida a página de detalhe.
+- `cypress/support/mountWithRouter.tsx`: helper compartilhado para montar componentes com rotas em memória.
+
+### Como executar
+
+Para rodar os testes em modo headless:
+
+```bash
+npm run test
+```
+
+Para abrir o Cypress e depurar os testes visualmente:
+
+```bash
+npm run test:open
+```
+
+Se quiser validar a base do projeto antes de subir uma alteração, a sequência recomendada é:
+
+```bash
+npm run lint
+npm run test
+```
 
 ## 📚 Para saber mais
 
